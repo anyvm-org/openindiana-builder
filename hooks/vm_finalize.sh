@@ -38,6 +38,13 @@ CFG
 svcadm refresh svc:/system/console-login:default
 
 
+# --- domain name ---
+# net-loc, the method of network/location, unsets the domain name with
+# `domainname " "`, which makes it a single space. The resolver then also asks
+# for "github.com. " when a name has no IPv6 address, and many DNS servers
+# never reply to that: 15 s for every IPv4-only host.
+_net_loc=$(sed 's/DOMAINNAME " "$/DOMAINNAME ""/' /lib/svc/method/net-loc) &&
+    printf '%s\n' "$_net_loc" > /lib/svc/method/net-loc
 
 
 rm -f "$HISTFILE" || rm -f ~/.sh_history
