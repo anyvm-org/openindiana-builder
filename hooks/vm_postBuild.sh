@@ -286,6 +286,12 @@ pfexec pkg set-publisher -g https://pkg.openindiana.org/hipster/ -G http://pkg.o
 
 fi
 
+# Let pkg drop its download cache after every successful operation, as OmniOS
+# and Solaris have it set. Without this the packed files of all packages stay
+# in /var/pkg/publisher, a second copy of the system (2.1 GB on 202610-build).
+pkg set-property flush-content-cache-on-success True ||
+    echo "cannot set flush-content-cache-on-success (non-fatal, larger image)"
+
 pkg update
 
 
